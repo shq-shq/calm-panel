@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repairs — Fixpoint</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="assets/panel.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__shop">
+      <span class="logo" id="shopLogo"></span>
+      <div class="side__name"><b id="shopName"></b><span style="text-transform:none">Device repair</span></div>
+      <button class="icon-btn" data-collapse aria-label="Collapse menu"><i data-icon="sidebar"></i></button>
+    </div>
+    <nav class="side__nav" aria-label="Sections">
+      <a class="nav" href="#/repairs" data-nav="repairs" title="Repairs"><i data-icon="wrench"></i><span>Repairs</span><span class="nav__count" id="navNew"></span></a>
+      <a class="nav" href="#/clients" data-nav="clients" title="Clients"><i data-icon="users"></i><span>Clients</span></a>
+      <a class="nav" href="#/parts" data-nav="parts" title="Parts"><i data-icon="box"></i><span>Parts</span></a>
+      <a class="nav" href="#/masters" data-nav="masters" title="Technicians"><i data-icon="team"></i><span>Technicians</span></a>
+      <a class="nav" href="#/stats" data-nav="stats" title="Overview"><i data-icon="chart"></i><span>Overview</span></a>
+    </nav>
+    <hr>
+    <a class="nav" href="#/settings/shop" data-nav="settings" title="Settings"><i data-icon="settings"></i><span>Settings</span></a>
+    <hr>
+    <div class="side__card side__card--balance"><i data-icon="wallet"></i><span class="muted">Received today</span><span class="spacer"></span><b class="strong" id="cash"></b></div>
+    <div class="side__card side__card--user">
+      <span class="avatar avatar--sq">I</span>
+      <div class="side__name"><b>Irene Lawson</b><span style="text-transform:none">Administrator</span></div>
+      <button class="icon-btn" id="bell" data-act="alerts"><i data-icon="bell"></i></button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+
+<div class="menu" id="repairMenu" role="menu" hidden>
+  <button role="menuitem" data-act="menuOpen"><i data-icon="arrowUpRight"></i>Open repair</button>
+  <button role="menuitem" data-act="menuAssign"><i data-icon="user"></i>Assign technician</button>
+  <button role="menuitem" data-act="menuClient"><i data-icon="users"></i>Client profile</button>
+  <hr>
+  <button role="menuitem" class="danger" data-act="menuCancel"><i data-icon="ban"></i>Cancel repair</button>
+</div>
+<div class="menu" id="partMenu" role="menu" hidden>
+  <button role="menuitem" data-act="partIn"><i data-icon="arrowDown"></i>Add to stock</button>
+  <button role="menuitem" data-act="partOut"><i data-icon="arrowUp"></i>Write off</button>
+</div>
+
+<script src="assets/icons.js"></script>
+<script src="assets/panel.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/repairs.js"></script>
+<script src="js/repair-card.js"></script>
+<script src="js/clients.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/masters.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* Additions to assets/panel.css: only what it lacks. Colors come from the same variables. */
+
+/* links in text and tables */
+.link { font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: var(--sort); text-underline-offset: 3px; }
+.link:hover, a.two:hover b { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; }
+.link .icon { color: inherit; }
+a.two, .link { border-radius: 4px; }
+h1:focus { outline: 0; box-shadow: none; }
+.toast .link { display: block; width: fit-content; margin-top: 4px; font-size: 12px; }
+.muted.small, .small { font-size: 12px; }
+.late { color: var(--red) !important; }
+.flag { display: inline-flex; margin-left: 6px; vertical-align: -2px; }
+.flag .icon { color: var(--orange-text); }
+
+/* at medium widths the columns squeezed into three lines: let the table scroll inside the panel instead */
+.table td, .table .two { white-space: nowrap; }
+#kpi { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+
+/* panel header without tabs, estimate total */
+.panel__head { display: flex; align-items: center; gap: 12px; padding: 13px 18px; }
+.panel__head h2 { flex: 1; font-size: 15px; font-weight: 600; }
+.panel__msg { padding: 0 18px 13px; }
+.panel > .note { margin: 0 18px 16px; }
+.table--plain :is(th, td):first-child { padding-left: 18px; }
+.table--plain :is(th, td):last-child { padding-right: 18px; }
+.table tfoot td { height: 46px; border-top: 1px solid var(--border); border-bottom: 0; color: var(--text); font-weight: 600; }
+.wrap { flex-wrap: wrap; }
+
+/* history */
+.log { display: grid; }
+.log li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 8px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
+.log li:last-child { border: 0; }
+.log time { color: var(--muted); }
+.log li > div { overflow-wrap: anywhere; }
+
+/* overview: 2/3 and 1/3 */
+.split--stats { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.kpi__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.plot { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; margin-top: 8px; }
+.plot__y { display: flex; flex-direction: column; justify-content: space-between; height: 220px; margin: -8px 0; text-align: right; font-size: 11px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; height: 236px; }
+.plot__area { position: relative; display: flex; align-items: flex-end; height: 220px; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 55px); border-bottom: 1px solid var(--border); }
+.plot__col { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; height: 100%; }
+.plot__col i { width: min(70%, 34px); min-height: 1px; border-radius: 3px 3px 0 0; background: var(--primary); }
+.plot__col:hover i { background: var(--dark-line); }
+.plot__col:hover::after { content: attr(data-tip); position: absolute; z-index: 5; bottom: calc(100% - 34px); left: 50%; translate: -50% 0; padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow-lg); font-size: 12px; font-weight: 500; white-space: nowrap; pointer-events: none; }
+.plot__col.is-start:hover::after { left: 0; translate: none; }
+.plot__col.is-end:hover::after { left: auto; right: 0; translate: none; }
+.plot__x { grid-column: 2; display: flex; height: 22px; padding-top: 6px; font-size: 11px; color: var(--muted); }
+.plot__x span { flex: 1; min-width: 0; display: flex; justify-content: center; white-space: nowrap; }
+.meter { display: grid; gap: 6px; font-size: 13px; }
+.meter > div:first-child { display: flex; justify-content: space-between; gap: 12px; }
+details summary { width: fit-content; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; border-radius: 4px; }
+details[open] summary { margin-bottom: 10px; }
+.scroll { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+
+/* settings: 240 section list and cards */
+.settings { display: grid; grid-template-columns: 240px minmax(0, 720px); gap: 16px; align-items: start; }
+.settings nav { display: grid; gap: 2px; }
+.option { display: flex; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.option:last-child { border: 0; padding-bottom: 0; }
+.option .two { flex: 1; }
+.option .two b { font-size: 14px; }
+.option .two span { font-size: 12px; font-weight: 400; }
+
+/* technicians */
+.card .card__foot { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.card--master { align-content: stretch; grid-template-rows: auto auto auto 1fr; }
+.card--master .card__foot { align-self: end; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.drop--card { align-content: center; min-height: 200px; border-radius: 10px; font-size: 14px; }
+.drop--card:hover { background: var(--surface); }
+
+/* drawer: footer pinned to the bottom, the middle scrolls */
+.drawer form { display: flex; flex-direction: column; height: 100%; }
+.drawer .modal__body { flex: 1; min-height: 0; overflow-y: auto; align-content: start; }
+.drawer .modal__foot { padding-top: 14px; border-top: 1px solid var(--line); }
+.modal__foot .ask { flex: 1; align-self: center; font-size: 13px; }
+.group { display: grid; gap: 9px; }
+.group .row { font-size: 13px; }
+.group .row .muted { margin-left: auto; }
+.alert { display: flex; gap: 12px; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--inner); }
+.alert:hover { background: var(--gray-bg); }
+
+/* the bell used to disappear in the collapsed menu, leaving no way to open notifications */
+.app.is-collapsed .side .side__card--user .icon-btn { display: inline-grid; }
+@media (min-width: 761px) { .app.is-collapsed .side__card--user { flex-direction: column; height: auto; padding: 8px 0; } }
+
+/* profile */
+.profile__bar { display: flex; align-items: center; gap: 12px; }
+.profile__bar .back { margin: 0; }
+/* dark background on the cover only: otherwise it shows as a line at the bottom corners of the white block */
+.hero { background: var(--surface); box-shadow: var(--shadow-sm); }
+.hero__top { padding-bottom: 72px; background: var(--primary); }
+.hero__body { margin-top: -30px; }
+.hero .avatar { width: 56px; height: 56px; font-size: 18px; background: var(--dark-btn); }
+.hero__top .muted { color: var(--sort); }
+.lines a { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); border-radius: 4px; }
+.lines a:last-child { border: 0; }
+.lines .two { flex: 1; min-width: 0; }
+.balance dd { margin-top: 2px; font-size: 24px; font-weight: 600; }
+
+/* at 1280 the fixed 510 and 545 made the right column wider than the main one */
+@media (min-width: 1241px) {
+  .split:not(.split--stats) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .profile { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+}
+@media (max-width: 1240px) { .split--stats { grid-template-columns: minmax(0, 1fr); } .settings { grid-template-columns: 200px minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  #kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* phone, email and date don't fit in two columns */
+  :is(.modal, .hero__body, .settings) .grid--4 { grid-template-columns: minmax(0, 1fr); }
+  .settings { grid-template-columns: minmax(0, 1fr); }
+  .settings nav { display: flex; overflow-x: auto; }
+  .settings nav .nav { width: auto; flex: none; }
+  .tabs { height: 46px; }
+  .tabs button { height: 40px; }
+  .hero__top { padding: 20px 20px 58px; }
+  .hero__body { padding: 24px 20px; }
+  .log li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

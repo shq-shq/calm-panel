@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders — panel</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__shop">
+      <span class="logo">M.</span>
+      <div class="side__name"><b>My project</b><span>Panel</span></div>
+      <button class="icon-btn" data-collapse aria-label="Collapse menu"><i data-icon="sidebar"></i></button>
+    </div>
+    <nav class="side__nav" aria-label="Sections">
+      <a class="nav" href="#"><i data-icon="chart"></i><span>Statistics</span></a>
+      <button class="nav" data-toggle aria-expanded="false" aria-controls="g1"><i data-icon="grid"></i><span>Catalog and stock</span><i class="nav__arrow" data-icon="right" data-size="14"></i></button>
+      <div class="nav__sub" id="g1" hidden>
+        <a class="nav" href="#"><i data-icon="box"></i><span>Products</span></a>
+        <a class="nav" href="#"><i data-icon="warehouse"></i><span>Stock</span></a>
+      </div>
+      <button class="nav" data-toggle aria-expanded="true" aria-controls="g2"><i data-icon="cart"></i><span>Orders and payments</span><i class="nav__arrow" data-icon="right" data-size="14"></i></button>
+      <div class="nav__sub" id="g2">
+        <a class="nav" href="#" aria-current="page"><i data-icon="cart"></i><span>Orders</span></a>
+        <a class="nav" href="#"><i data-icon="card"></i><span>Payments</span></a>
+        <a class="nav" href="#"><i data-icon="truck"></i><span>Delivery</span></a>
+      </div>
+      <a class="nav" href="#"><i data-icon="message"></i><span>Messages</span><span class="nav__count">1</span></a>
+      <a class="nav" href="#"><i data-icon="users"></i><span>Customers</span></a>
+      <a class="nav" href="#"><i data-icon="wallet"></i><span>Finances</span></a>
+    </nav>
+    <hr>
+    <a class="nav" href="#"><i data-icon="settings"></i><span>Settings</span></a>
+    <hr>
+    <div class="side__card side__card--balance"><i data-icon="wallet"></i><span class="muted">Balance</span><span class="spacer"></span><b class="strong">$12,840</b></div>
+    <div class="side__card side__card--user">
+      <span class="avatar avatar--sq">A</span>
+      <div class="side__name"><b>Admin</b><span style="text-transform:none">Administrator</span></div>
+      <button class="icon-btn has-dot" aria-label="Notifications, unread" data-demo><i data-icon="bell"></i></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="head">
+      <button class="icon-btn icon-btn--box menu-open" data-menu-open aria-label="Open menu"><i data-icon="list"></i></button>
+      <div class="head__title"><h1>Orders</h1><p>All orders: payment, packing and delivery.</p></div>
+      <div class="row">
+        <button class="btn" data-demo><i data-icon="download"></i>Export</button>
+        <button class="btn btn--primary" data-open="#create"><i data-icon="plus"></i>New order</button>
+      </div>
+    </header>
+
+    <section class="grid grid--4" aria-label="KPIs" id="kpi"></section>
+
+    <section class="panel">
+      <div class="panel__tools">
+        <div><div class="tabs" role="tablist" aria-label="Status" id="tabs"></div></div>
+        <div class="row">
+          <label class="search"><i data-icon="search"></i><span class="sr-only">Search</span><input type="search" data-search id="q" placeholder="Search by number, customer or product…"><kbd>/</kbd></label>
+          <button class="icon-btn icon-btn--box" aria-label="Filters" data-demo><i data-icon="sliders"></i></button>
+        </div>
+      </div>
+      <div class="table-wrap" id="wrap">
+        <table class="table">
+          <thead><tr>
+            <th class="fit"><input class="check" type="checkbox" id="all" aria-label="Select all"></th>
+            <th>Number</th><th>Customer</th><th>Product</th>
+            <th class="num" id="sumHead" aria-sort="none"><button class="sort">Amount<i data-icon="updown" data-size="12"></i></button></th>
+            <th>Status</th><th>Date</th><th class="fit"><span class="sr-only">Actions</span></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <span class="icon-tile"><i data-icon="search" data-size="26"></i></span>
+        <div><h2>Nothing found</h2><p>Check the spelling, or reset the search and filters.</p></div>
+        <button class="btn" id="reset"><i data-icon="undo"></i>Reset</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="menu" id="rowMenu" role="menu" hidden>
+  <button role="menuitem" data-demo><i data-icon="edit"></i>Edit</button>
+  <button role="menuitem" data-demo><i data-icon="printer"></i>Print</button>
+  <button role="menuitem" data-demo><i data-icon="copy"></i>Duplicate</button>
+  <hr>
+  <button role="menuitem" class="danger" data-open="#remove"><i data-icon="trash"></i>Delete</button>
+</div>
+
+<div class="bulk" id="bulk" hidden><span id="bulkText"></span>
+  <button class="btn btn--dark" data-demo><i data-icon="printer"></i>Print</button>
+  <button class="btn btn--dark" data-demo><i data-icon="archive"></i>Archive</button>
+  <button class="icon-btn" id="bulkClose" aria-label="Clear selection"><i data-icon="x"></i></button>
+</div>
+
+<dialog class="modal" id="create" aria-labelledby="createTitle">
+  <form method="dialog" novalidate data-guard id="form">
+    <div class="modal__head"><h2 id="createTitle">New order</h2><button type="button" class="icon-btn" data-close aria-label="Close"><i data-icon="x"></i></button></div>
+    <div class="modal__body">
+      <div class="field"><label for="client">Customer</label><input class="input" id="client" placeholder="E.g. Anna Brooks" aria-describedby="clientErr"><span class="error" id="clientErr" hidden>Enter the customer name</span></div>
+      <div class="form-row">
+        <div class="field"><label for="sum">Amount, $</label><input class="input" id="sum" inputmode="numeric" placeholder="0" aria-describedby="sumErr"><span class="error" id="sumErr" hidden>The amount must be greater than 0</span></div>
+        <div class="field"><label for="ship">Delivery</label><select class="input" id="ship"><option>Courier</option><option>Pickup point</option><option>Store pickup</option></select></div>
+      </div>
+      <div class="field"><label for="note">Comment</label><textarea class="input" id="note" placeholder="Optional"></textarea></div>
+    </div>
+    <div class="modal__foot"><button type="button" class="btn" data-close>Cancel</button><button class="btn btn--primary">Create</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal modal--sm" id="remove" aria-labelledby="removeTitle">
+  <div class="modal__body" style="padding-top:24px">
+    <span class="icon-tile" style="background:var(--red-bg);width:44px;height:44px"><i data-icon="trash" data-size="20" style="color:var(--red)"></i></span>
+    <div><h2 id="removeTitle" style="font-size:17px;font-weight:600">Delete this order?</h2><p class="muted" style="margin-top:7px;font-size:13px">It will disappear from the list. You can restore it from the archive for 30 days.</p></div>
+  </div>
+  <div class="modal__foot"><button class="btn" data-close>Cancel</button><button class="btn btn--delete" id="removeYes">Delete</button></div>
+</dialog>
+
+<script src="icons.js"></script>
+<script src="panel.js"></script>
+<script>
+const STATUS = { new: ['New', 'purple'], pack: ['Packing', ''], way: ['On the way', 'blue'], done: ['Delivered', 'green'], cancel: ['Canceled', 'red'] };
+let orders = [
+  [10482, 'Anna Brooks', 'anna', 'North down jacket', 249, 'new', '17:59'], [10481, 'Ian Lambert', 'ian', 'Basic T-shirt, 2 pcs', 38, 'pack', '16:59'],
+  [10480, 'Maria Orton', 'maria', 'Black midi dress', 89, 'way', '16:58'], [10479, 'Oliver Dean', 'oliver', 'City sneakers', 119, 'done', '16:57'],
+  [10478, 'Ellen Cole', 'ellen', 'City backpack', 74, 'cancel', '16:56'], [10477, 'Paul Hayes', 'paul', 'Straight blue jeans', 79, 'done', '16:41'],
+  [10476, 'Daria Flynn', 'daria', 'Embroidered sweatshirt', 64, 'way', '16:28'], [10474, 'Sophie Wells', 'sophie', 'Socks, pack of 3', 18, 'done', '16:24'],
+].map(([id, name, mail, item, sum, status, time]) => ({ id, name, mail, item, sum, status, time }));
+let tab = 'all', dir = 0, target = null;
+const picked = new Set(), $ = (id) => document.getElementById(id);
+const money = (n) => '$' + n.toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render() {
+  const count = (s) => orders.filter((o) => s === 'all' || o.status === s).length;
+  const total = orders.filter((o) => o.status !== 'cancel').reduce((a, o) => a + o.sum, 0);
+  $('kpi').innerHTML = [['All orders', count('all'), 'today', ''], ['To pack', count('new') + count('pack'), 'waiting for you', 'var(--orange)'], ['Delivered', count('done'), 'today', 'var(--green-text)'], ['Total', money(total), 'without canceled', '']]
+    .map(([a, b, c, k]) => `<dl class="kpi"><dt>${a}</dt><dd style="color:${k}">${b}</dd><small>${c}</small></dl>`).join('');
+  $('tabs').innerHTML = [['all', 'All'], ...Object.entries(STATUS).map(([k, v]) => [k, v[0]])]
+    .map(([k, t]) => `<button role="tab" aria-selected="${k === tab}" data-tab="${k}">${t}<span>${count(k)}</span></button>`).join('');
+  const q = $('q').value.trim().toLowerCase();
+  let list = orders.filter((o) => (tab === 'all' || o.status === tab) && `${o.id} ${o.name} ${o.item}`.toLowerCase().includes(q));
+  if (dir) list = [...list].sort((a, b) => (a.sum - b.sum) * dir);
+  $('rows').innerHTML = list.map((o) => `<tr aria-selected="${picked.has(o.id)}">
+    <td><input class="check" type="checkbox" data-id="${o.id}" ${picked.has(o.id) ? 'checked' : ''} aria-label="Select order ${o.id}"></td>
+    <td class="mono">${o.id}</td><td><div class="two"><b>${esc(o.name)}</b><span>${esc(o.mail)}@example.com</span></div></td><td>${esc(o.item)}</td>
+    <td class="num"><span class="strong">${money(o.sum)}</span></td><td><span class="status ${STATUS[o.status][1] && 'is-' + STATUS[o.status][1]}">${STATUS[o.status][0]}</span></td>
+    <td style="white-space:nowrap">3 Nov ${o.time}</td><td><button class="icon-btn" data-menu="#rowMenu" data-row="${o.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for order ${o.id}"><i data-icon="more"></i></button></td></tr>`).join('');
+  $('wrap').hidden = !list.length; $('empty').hidden = !!list.length;
+  $('all').checked = !!list.length && list.every((o) => picked.has(o.id));
+  $('all').indeterminate = !$('all').checked && list.some((o) => picked.has(o.id));
+  $('bulk').hidden = !picked.size; $('bulkText').textContent = 'Selected: ' + picked.size;
+  $('all').onchange = (e) => { list.forEach((o) => (e.target.checked ? picked.add(o.id) : picked.delete(o.id))); render(); };
+  renderIcons();
+}
+$('q').oninput = render;
+$('tabs').onclick = (e) => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; render(); $('tabs').querySelector(`[data-tab="${tab}"]`).focus(); } };
+$('rows').onchange = (e) => { const id = +e.target.dataset.id; if (!id) return; e.target.checked ? picked.add(id) : picked.delete(id); render(); $('rows').querySelector(`[data-id="${id}"]`)?.focus(); };
+$('sumHead').onclick = () => { dir = dir === -1 ? 1 : -1; $('sumHead').ariaSort = dir > 0 ? 'ascending' : 'descending'; render(); };
+$('reset').onclick = () => { $('q').value = ''; tab = 'all'; render(); $('q').focus(); };
+$('bulkClose').onclick = () => { picked.clear(); render(); };
+$('rowMenu').addEventListener('menu:open', (e) => { target = +e.detail.dataset.row; });
+$('removeYes').onclick = () => { orders = orders.filter((o) => o.id !== target); picked.delete(target); $('remove').close(); render(); toast('ok', 'Order deleted', '#' + target + ' moved to the archive'); };
+$('form').onsubmit = (e) => {
+  e.preventDefault();
+  const sum = Number($('sum').value.replace(/[\s,$]/g, '')), name = $('client').value.trim();
+  const bad = [['client', !name], ['sum', !(sum > 0)]];
+  bad.forEach(([id, b]) => { $(id).setAttribute('aria-invalid', b); $(id + 'Err').hidden = !b; });
+  const first = bad.find(([, b]) => b);
+  if (first) return $(first[0]).focus();
+  const id = Math.max(10482, ...orders.map((o) => o.id)) + 1;
+  orders.unshift({ id, name, mail: 'client', item: 'No product yet', sum, status: 'new', time: '18:05' });
+  e.target.reset(); $('create').close(); render(); toast('ok', 'Order created', '#' + id + ' added to the list');
+};
+// these actions are not wired up in the example; in a real panel replace data-demo with a handler
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) toast('info', 'This is an example', 'Your action goes here'); });
+render();
+</script>
+</body>
+</html>
