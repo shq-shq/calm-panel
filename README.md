@@ -16,28 +16,42 @@
 
 You write "build a panel for a repair shop" and get working screens, with search, filters, forms, empty states and errors.
 
+**[Open the live demo →](https://shq-shq.github.io/calm-panel/demo/)**
+
+```bash
+npx skills add shq-shq/calm-panel
+```
+
 [Demo](#demo) · [Installation](#installation) · [Usage](#usage) · [What it does](#what-it-does) · [What is inside](#what-is-inside)
 
 ## Demo
 
-A panel for a device repair shop. Eight connected screens in plain HTML, CSS and JS.
+A panel for a device repair shop. Eight connected screens in plain HTML, CSS and JS. Click a screen to open it live.
 
 <table>
   <tr>
-    <td width="50%"><img alt="List of repairs with KPIs, tabs and a table" src="docs/screen-list.webp"><br><sub><b>List.</b> KPIs, tabs, search, sorting</sub></td>
-    <td width="50%"><img alt="Repair page with estimate, payment and history" src="docs/screen-card.webp"><br><sub><b>Record page.</b> Estimate, payment, history</sub></td>
+    <td width="50%"><a href="https://shq-shq.github.io/calm-panel/demo/#/repairs"><img alt="List of repairs with KPIs, tabs and a table" src="docs/screen-list.webp"></a><br><sub><b>List.</b> KPIs, tabs, search, sorting</sub></td>
+    <td width="50%"><a href="https://shq-shq.github.io/calm-panel/demo/#/repairs/1331"><img alt="Repair page with estimate, payment and history" src="docs/screen-card.webp"></a><br><sub><b>Record page.</b> Estimate, payment, history</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img alt="Customer profile with a dark cover" src="docs/screen-profile.webp"><br><sub><b>Profile.</b> Contacts, balance, past repairs</sub></td>
-    <td width="50%"><img alt="Overview with a daily revenue chart" src="docs/screen-stats.webp"><br><sub><b>Overview.</b> Chart, breakdown, period comparison</sub></td>
+    <td width="50%"><a href="https://shq-shq.github.io/calm-panel/demo/#/clients/3"><img alt="Customer profile with a dark cover" src="docs/screen-profile.webp"></a><br><sub><b>Profile.</b> Contacts, balance, past repairs</sub></td>
+    <td width="50%"><a href="https://shq-shq.github.io/calm-panel/demo/#/stats"><img alt="Overview with a daily revenue chart" src="docs/screen-stats.webp"></a><br><sub><b>Overview.</b> Chart, breakdown, period comparison</sub></td>
   </tr>
 </table>
 
-Download the repository and double-click [`demo/index.html`](demo/index.html); no server needed. The data is fictional, and changes last until you reload the page.
+The data is fictional, and changes last until you reload the page. The demo also works offline: download the repository and double-click [`demo/index.html`](demo/index.html).
 
 ## Installation
 
-**Claude Code.** Copy the [`skills/calm-panel`](skills/calm-panel) folder into your skills folder.
+**With one command.** Needs Node.js:
+
+```bash
+npx skills add shq-shq/calm-panel
+```
+
+The [installer](https://github.com/vercel-labs/skills) asks which agent to install for. Add `-g` to make the skill available in all your projects.
+
+**By hand, for Claude Code.** Copy the [`skills/calm-panel`](skills/calm-panel) folder into your skills folder.
 
 macOS and Linux:
 

@@ -16,28 +16,42 @@
 
 Вы пишете «сделай панель для сервисного центра» и получаете рабочие экраны: с поиском, фильтрами, формами, пустыми состояниями и ошибками.
 
+**[Открыть живое демо →](https://shq-shq.github.io/calm-panel/demo/ru/)**
+
+```bash
+npx skills add shq-shq/calm-panel
+```
+
 [Установка](#установка) · [Как пользоваться](#как-пользоваться) · [Что умеет](#что-умеет) · [Живой пример](#живой-пример) · [Что внутри](#что-внутри)
 
 ## Живой пример
 
-Панель сервисного центра по ремонту техники. Восемь связанных экранов на чистом HTML, CSS и JS.
+Панель сервисного центра по ремонту техники. Восемь связанных экранов на чистом HTML, CSS и JS. Нажмите на экран, чтобы открыть его вживую.
 
 <table>
   <tr>
-    <td width="50%"><img alt="Список заявок с показателями, вкладками и таблицей" src="docs/ru/screen-list.webp"><br><sub><b>Список.</b> Показатели, вкладки, поиск, сортировка</sub></td>
-    <td width="50%"><img alt="Карточка заявки: смета, оплата, история" src="docs/ru/screen-card.webp"><br><sub><b>Карточка записи.</b> Смета, оплата, история</sub></td>
+    <td width="50%"><a href="https://shq-shq.github.io/calm-panel/demo/ru/#/repairs"><img alt="Список заявок с показателями, вкладками и таблицей" src="docs/ru/screen-list.webp"></a><br><sub><b>Список.</b> Показатели, вкладки, поиск, сортировка</sub></td>
+    <td width="50%"><a href="https://shq-shq.github.io/calm-panel/demo/ru/#/repairs/1331"><img alt="Карточка заявки: смета, оплата, история" src="docs/ru/screen-card.webp"></a><br><sub><b>Карточка записи.</b> Смета, оплата, история</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img alt="Профиль клиента с тёмной обложкой" src="docs/ru/screen-profile.webp"><br><sub><b>Профиль.</b> Контакты, баланс, прошлые заявки</sub></td>
-    <td width="50%"><img alt="Сводка с графиком выручки по дням" src="docs/ru/screen-stats.webp"><br><sub><b>Сводка.</b> График, разбивка, сравнение периодов</sub></td>
+    <td width="50%"><a href="https://shq-shq.github.io/calm-panel/demo/ru/#/clients/3"><img alt="Профиль клиента с тёмной обложкой" src="docs/ru/screen-profile.webp"></a><br><sub><b>Профиль.</b> Контакты, баланс, прошлые заявки</sub></td>
+    <td width="50%"><a href="https://shq-shq.github.io/calm-panel/demo/ru/#/stats"><img alt="Сводка с графиком выручки по дням" src="docs/ru/screen-stats.webp"></a><br><sub><b>Сводка.</b> График, разбивка, сравнение периодов</sub></td>
   </tr>
 </table>
 
-Скачайте репозиторий и откройте [`demo/ru/index.html`](demo/ru/index.html) двойным щелчком, сервер не нужен. Данные вымышленные, изменения живут до перезагрузки страницы.
+Данные вымышленные, изменения живут до перезагрузки страницы. Демо работает и без интернета: скачайте репозиторий и откройте [`demo/ru/index.html`](demo/ru/index.html) двойным щелчком.
 
 ## Установка
 
-**Claude Code.** Скопируйте папку [`skills/calm-panel`](skills/calm-panel) в папку скиллов.
+**Одной командой.** Нужен Node.js:
+
+```bash
+npx skills add shq-shq/calm-panel
+```
+
+[Установщик](https://github.com/vercel-labs/skills) спросит, для какого агента ставить. Добавьте `-g`, чтобы скилл работал во всех проектах.
+
+**Вручную, для Claude Code.** Скопируйте папку [`skills/calm-panel`](skills/calm-panel) в папку скиллов.
 
 macOS и Linux:
 
